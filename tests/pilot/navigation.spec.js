@@ -50,7 +50,7 @@ for (const javaScriptEnabled of [false, true]) {
     try {
       const page = await context.newPage();
       for (const [target, heading] of [
-        ["/", /Build and operate AI products/i],
+        ["/", /Learn to build, operate and evaluate AI systems/i],
         ["/learn/system-design", "System design"],
         ["/learn/system-design/chatgpt-ads-reporting", "How Advertising Reporting Systems Work"],
         ["/learn/system-design/api-design", "API design principles"],

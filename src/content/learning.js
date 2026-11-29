@@ -149,6 +149,12 @@ export const learningContent = {
   ],
   publications: [
     {
+      id: "signal-ownership",
+      title: "Who Owns the Pixel? ChatGPT and the Repricing of Advertising",
+      href: articleUrl("who-owns-pixel-chatgpt-repricing-advertising"),
+      relationship: "Explore how control of conversion signals shapes platform reporting, advertiser incentives and the need for independent evidence.",
+    },
+    {
       id: "christmas-pilot",
       title: "Should You Test ChatGPT Ads Before Christmas?",
       href: articleUrl("chatgpt-ads-christmas-pilot"),

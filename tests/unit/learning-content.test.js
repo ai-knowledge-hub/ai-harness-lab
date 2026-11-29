@@ -13,8 +13,13 @@ function changed(mutator) {
 
 describe("Learning content integrity", () => {
   it("allows no companions but requires a reason for each listed resource", () => {
-    const emptyGuide = learningContent.lessons.find((guide) => guide.id === "attribution-and-lift");
-    expect([emptyGuide.publicationIds, emptyGuide.capabilityIds, emptyGuide.videoIds]).toEqual([[], [], []]);
+    const withoutCompanions = changed((draft) => {
+      const guide = draft.lessons.find((guide) => guide.id === "attribution-and-lift");
+      guide.publicationIds = [];
+      guide.capabilityIds = [];
+      guide.videoIds = [];
+    });
+    expect(validateLearningContent(withoutCompanions)).toBe(true);
     expect(validateLearningContent()).toBe(true);
     for (const collection of ["publications", "capabilities"]) {
       const content = changed((draft) => { draft[collection][0].relationship = " "; });

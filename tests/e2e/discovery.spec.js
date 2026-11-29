@@ -18,8 +18,10 @@ async function expectLabIntroduction(page) {
   await expect(page.locator(".algorithm-hero")).toContainText("compare each change in the animation with the code that produces it");
 }
 
-async function expectNoCompanions(page) {
-  await expect(page.locator("#related-reading, .guide-case-study, .lesson-video-note, #try-the-collector")).toHaveCount(0);
+async function expectMeasurementReading(page) {
+  await expect(page.locator('#related-reading a[href="https://ai-knowledge-hub.org/library/who-owns-pixel-chatgpt-repricing-advertising/"]')).toHaveCount(1);
+  await expect(page.locator('.guide-case-study a[href="https://ai-knowledge-hub.org/library/chatgpt-ads-christmas-pilot/"]')).toHaveCount(1);
+  await expect(page.locator("#related-reading .resource-kind, .lesson-video-note, #try-the-collector")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Write a decision rule before the test" })).toBeVisible();
 }
 
@@ -91,7 +93,7 @@ test.describe("production discovery on a phone without JavaScript", () => {
         await expectShellOrientation(page);
         if (route.includes("/system-design/")) await expectReadingSetup(page);
         if (route.endsWith("/visualizers")) await expectLabIntroduction(page);
-        if (route.endsWith("/attribution-and-lift")) await expectNoCompanions(page);
+        if (route.endsWith("/attribution-and-lift")) await expectMeasurementReading(page);
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
@@ -127,9 +129,9 @@ test("the new starting paths lead to working references on a phone", async ({ pa
   await expect(page.getByRole("region", { name: "In development" }).getByRole("link")).toHaveCount(0);
   await start.getByRole("link", { name: "Compare credited conversions and lift" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "How to compare attributed conversions and lift" })).toBeVisible();
-  // This real guide has zero Publication, Skills and video relationships.
-  // Its own decision guidance stays complete; family navigation stays separate.
-  await expectNoCompanions(page);
+  // Optional Publication reading supplements the complete decision guidance.
+  // No Skills or video relationship is implied.
+  await expectMeasurementReading(page);
   await expectShellOrientation(page);
   await expect(page.getByRole("table").getByRole("cell", { name: "2.0%", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Interpret credited conversions in the reporting case" }).click();
