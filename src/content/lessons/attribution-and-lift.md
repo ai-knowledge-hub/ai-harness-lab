@@ -8,6 +8,7 @@ kind: "principle"
 publicationStatus: "published"
 format: "Reusable guide"
 readingMinutes: 4
+publicationIds: ["signal-ownership", "christmas-pilot"]
 updatedAt: "2026-11-10"
 objectives:
   - "Choose an outcome that would change your decision."

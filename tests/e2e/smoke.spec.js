@@ -8,7 +8,7 @@ const baseline = JSON.parse(await readFile(new URL("../fixtures/reading-baseline
 test("homepage and algorithms route load", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main")).toContainText(
-    /build and operate ai products/i,
+    /learn to build, operate and evaluate ai systems/i,
   );
 
   await page.goto("/algorithms");

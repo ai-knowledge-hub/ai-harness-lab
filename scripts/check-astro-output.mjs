@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { JSDOM } from "jsdom";
 import { readingText } from "./reading-text.mjs";
 import { checkChatGPTReviewedCopy } from "./check-chatgpt-reviewed-copy.mjs";
+import { normalizePublicationConnections } from "./check-publication-connections.mjs";
 import { checkBinarySearchCopy } from "./check-binary-search-copy.mjs";
 
 const baseline = JSON.parse(await readFile("tests/fixtures/reading-baseline.json", "utf8"));
@@ -59,6 +60,7 @@ for (const [path, historical] of Object.entries(baseline.routes)) {
   assert.equal(document.querySelectorAll('script[src^="/assets/"]').length, 0, `${path}: no Vite app entry`);
   assert.equal(document.querySelectorAll("astro-island").length, path === "/learn/algorithms/visualizers" ? 1 : 0, `${path}: hydration boundary`);
   const main = document.querySelector("main");
+  normalizePublicationConnections(main, path);
   for (const [selector, current, historical] of companionCopy) {
     for (const element of main.querySelectorAll(selector)) {
       assert.equal(readingText(element), current, `${path}: approved companion copy ${selector}`);
@@ -151,6 +153,7 @@ for (const [path, expected] of Object.entries({ ...markdownBaseline.routes, ...m
   if (path === retirement.retiredRoute) continue;
   const document = new JSDOM(await readFile(`dist${path}/index.html`, "utf8")).window.document;
   const main = document.querySelector("main");
+  normalizePublicationConnections(main, path);
   assert.equal(document.title, expected.title, `${path}: migrated title`);
   assert.equal(document.querySelector('meta[name="description"]').content, expected.description, `${path}: migrated description`);
   assert.equal(document.querySelector('link[rel="canonical"]').href, expected.canonical, `${path}: migrated canonical`);

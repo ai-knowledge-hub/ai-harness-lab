@@ -2,6 +2,7 @@ export const site = {
   origin: "https://harness.ai-knowledge-hub.org",
   name: "Harness",
   family: "AI Knowledge Hub",
+  headline: "Learn to build, operate and evaluate AI systems.",
   descriptor: "Engineering guides, labs and worked examples for AI systems.",
   description:
     "Practical engineering for building, operating, and evaluating AI products. Explore five tracks, reusable guides, and worked examples.",
@@ -17,7 +18,7 @@ export const familySites = [
     href: site.publication,
     purpose: "Research to inform decisions.",
     title: "Read the research and context",
-    description: "Explore the evidence behind decisions in growth, marketing, and how AI products reach people.",
+    description: "Research, essays and practical investigations into AI, people and the changing commercial web.",
   },
   {
     name: "Skills",

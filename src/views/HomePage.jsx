@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { algorithms } from "../visualizers/algorithms-data";
 import { resolveDiscoveryLink } from "../content/discovery";
 import { learningContent } from "../content/learning";
-import { familySites, tracks, trackPath } from "../content/site";
+import { familySites, site, tracks, trackPath } from "../content/site";
 
 export function HomePage() {
   const featuredCase = resolveDiscoveryLink(learningContent, learningContent.discovery.featuredCase);
@@ -22,7 +22,7 @@ export function HomePage() {
         </picture>
         <div className="hero-plate">
           <p className="hero-name">Harness</p>
-          <h1 id="page-title">Build and operate AI products.</h1>
+          <h1 id="page-title">{site.headline}</h1>
           <p className="hero-description">
             Engineering guides, interactive labs, and worked examples for the decisions behind a real system.
           </p>
